@@ -18,3 +18,8 @@ build
 .build
 .deps
 CMakeSettings.json
+
+.build
+.dependencies
+.ninja_deps
+.ninja_log

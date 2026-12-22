@@ -1,0 +1,302 @@
+{
+  "name": "aseprite",
+  "std": "c++17",
+  "defines": [
+    "LAF_LINUX",
+    "LAF_SKIA",
+    "LAF_WITH_REGION",
+    "LAF_WITH_CLIP",
+    "CLIP_ENABLE_IMAGE=1",
+    "HAVE_CONFIG_OVERRIDE_H=1",
+    "SK_INTERNAL",
+    "SK_GAMMA_SRGB",
+    "SK_GAMMA_APPLY_TO_A8",
+    "SK_SCALAR_TO_FLOAT_EXCLUDED",
+    "SK_ALLOW_STATIC_GLOBAL_INITIALIZERS=1",
+    "SK_SUPPORT_GPU=1",
+    "SK_ENABLE_SKSL=1",
+    "SK_GL=1",
+    "SK_BUILD_FOR_UNIX",
+    "SK_R32_SHIFT=16",
+    "SK_UNICODE_AVAILABLE",
+    "SK_SHAPER_HARFBUZZ_AVAILABLE",
+    "OBSERVABLE_FAST_LIST",
+    "FMT_HEADER_ONLY"
+  ],
+  "deps": {
+    "laf": { "path": "laf" },
+    "skia": {
+      "prebuilt": "https://github.com/aseprite/skia/releases/download/m124-08a5439a6b/Skia-Linux-Release-x64.zip",
+      "version": "m124-08a5439a6b",
+      "sha256": "a327e89b244f24cecaa34eb37544bae00d447b96c583d26ed29d6a3ad2e8a8b8",
+      "includeSubpath": ".",
+      "libSubpath": "out/Release-x64",
+      "libsPosix": ["skia", "skshaper", "skunicode"]
+    },
+    "cityhash": { "libs": ["cityhash"] },
+    "zlib": "*",
+    "libcurl": "*",
+    "tinyxml2": "*",
+    "ixwebsocket": "*",
+    "cmark": { "libs": ["cmark"] },
+    "giflib": { "libs": ["gif"] },
+
+    "libarchive": "*",
+    "libwebp": "*",
+    "libjpeg-turbo": { "libs": ["jpeg"] },
+    "tinyexpr": { "libs": ["tinyexpr"] },
+    "libpng": "*"
+  },
+  "targets": {
+    "fixmath-lib": {
+      "type": "lib",
+      "src": ["src/fixmath/fixmath.cpp"],
+      "includeDirs": ["src"],
+      "defines": ["HAVE_CONFIG_H"]
+    },
+    "cfg-lib": {
+      "type": "lib",
+      "src": ["src/cfg/cfg.cpp"],
+      "includeDirs": ["src", "third_party/simpleini"],
+      "defines": ["HAVE_CONFIG_H"]
+    },
+    "doc-lib": {
+      "type": "lib",
+      "src": [
+        "src/doc/algo.cpp",
+        "src/doc/algorithm/fill_selection.cpp",
+        "src/doc/algorithm/flip_image.cpp",
+        "src/doc/algorithm/floodfill.cpp",
+        "src/doc/algorithm/modify_selection.cpp",
+        "src/doc/algorithm/polygon.cpp",
+        "src/doc/algorithm/random_image.cpp",
+        "src/doc/algorithm/resize_image.cpp",
+        "src/doc/algorithm/rotate.cpp",
+        "src/doc/algorithm/rotsprite.cpp",
+        "src/doc/algorithm/shift_image.cpp",
+        "src/doc/algorithm/shrink_bounds.cpp",
+        "src/doc/algorithm/stroke_selection.cpp",
+        "src/doc/anidir.cpp",
+        "src/doc/blend_funcs.cpp",
+        "src/doc/blend_image.cpp",
+        "src/doc/blend_mode.cpp",
+        "src/doc/brush.cpp",
+        "src/doc/brush_type.cpp",
+        "src/doc/cel.cpp",
+        "src/doc/cel_data.cpp",
+        "src/doc/cel_data_io.cpp",
+        "src/doc/cel_io.cpp",
+        "src/doc/cels_range.cpp",
+        "src/doc/color.cpp",
+        "src/doc/compressed_image.cpp",
+        "src/doc/document.cpp",
+        "src/doc/file/act_file.cpp",
+        "src/doc/file/col_file.cpp",
+        "src/doc/file/gpl_file.cpp",
+        "src/doc/file/hex_file.cpp",
+        "src/doc/file/pal_file.cpp",
+        "src/doc/frames_sequence.cpp",
+        "src/doc/grid.cpp",
+        "src/doc/grid_io.cpp",
+        "src/doc/image.cpp",
+        "src/doc/image_impl.cpp",
+        "src/doc/image_io.cpp",
+        "src/doc/image_iterators2.cpp",
+        "src/doc/layer.cpp",
+        "src/doc/layer_io.cpp",
+        "src/doc/layer_list.cpp",
+        "src/doc/layer_tilemap.cpp",
+        "src/doc/mask.cpp",
+        "src/doc/mask_boundaries.cpp",
+        "src/doc/mask_io.cpp",
+        "src/doc/object.cpp",
+        "src/doc/octree_map.cpp",
+        "src/doc/palette.cpp",
+        "src/doc/palette_io.cpp",
+        "src/doc/playback.cpp",
+        "src/doc/primitives.cpp",
+        "src/doc/remap.cpp",
+        "src/doc/render_plan.cpp",
+        "src/doc/rgbmap_base.cpp",
+        "src/doc/rgbmap_rgb5a3.cpp",
+        "src/doc/selected_frames.cpp",
+        "src/doc/selected_layers.cpp",
+        "src/doc/slice.cpp",
+        "src/doc/slice_io.cpp",
+        "src/doc/slices.cpp",
+        "src/doc/sort_palette.cpp",
+        "src/doc/sprite.cpp",
+        "src/doc/sprites.cpp",
+        "src/doc/string_io.cpp",
+        "src/doc/subobjects_io.cpp",
+        "src/doc/tag.cpp",
+        "src/doc/tag_io.cpp",
+        "src/doc/tags.cpp",
+        "src/doc/tile_primitives.cpp",
+        "src/doc/tileset.cpp",
+        "src/doc/tileset_io.cpp",
+        "src/doc/tilesets.cpp",
+        "src/doc/user_data.cpp",
+        "src/doc/user_data_io.cpp",
+        "src/doc/util.cpp",
+        "src/doc/uuid_io.cpp"
+      ],
+      "deps": ["fixmath-lib"],
+      "publicIncludeDirs": ["src"],
+      "defines": ["HAVE_CONFIG_H"]
+    },
+    "view-lib": {
+      "type": "lib",
+      "src": ["src/view/cels.cpp", "src/view/layers.cpp", "src/view/range.cpp", "src/view/utils.cpp"],
+      "deps": ["doc-lib"],
+      "includeDirs": ["src"],
+      "defines": ["HAVE_CONFIG_H"]
+    },
+    "render-lib": {
+      "type": "lib",
+      "src": ["src/render/error_diffusion.cpp", "src/render/get_sprite_pixel.cpp", "src/render/gradient.cpp", "src/render/ordered_dither.cpp", "src/render/quantization.cpp", "src/render/rasterize.cpp", "src/render/render.cpp", "src/render/zoom.cpp"],
+      "deps": ["doc-lib"],
+      "includeDirs": ["src"],
+      "defines": ["HAVE_CONFIG_H"]
+    },
+    "filters-lib": {
+      "type": "lib",
+      "src": ["src/filters/brightness_contrast_filter.cpp", "src/filters/color_curve.cpp", "src/filters/color_curve_filter.cpp", "src/filters/convolution_matrix.cpp", "src/filters/convolution_matrix_filter.cpp", "src/filters/filter.cpp", "src/filters/hue_saturation_filter.cpp", "src/filters/invert_color_filter.cpp", "src/filters/median_filter.cpp", "src/filters/outline_filter.cpp", "src/filters/replace_color_filter.cpp"],
+      "deps": ["doc-lib"],
+      "includeDirs": ["src"],
+      "defines": ["HAVE_CONFIG_H"]
+    },
+    "dio-lib": {
+      "type": "lib",
+      "src": ["src/dio/aseprite_common.cpp", "src/dio/aseprite_decoder.cpp", "src/dio/aseprite_encoder.cpp", "src/dio/decode_file.cpp", "src/dio/detect_format.cpp", "src/dio/stdio.cpp"],
+      "deps": ["flic-lib", "fixmath-lib", "doc-lib"],
+      "publicIncludeDirs": ["src"],
+      "includeDirs": ["third_party/fmt/include"],
+      "defines": ["HAVE_CONFIG_H", "ENABLE_WEBP"]
+    },
+    "ui-lib": {
+      "type": "lib",
+      "src": ["src/ui/alert.cpp", "src/ui/app_state.cpp", "src/ui/box.cpp", "src/ui/button.cpp", "src/ui/combobox.cpp", "src/ui/component.cpp", "src/ui/cursor.cpp", "src/ui/display.cpp", "src/ui/entry.cpp", "src/ui/event.cpp", "src/ui/fit_bounds.cpp", "src/ui/graphics.cpp", "src/ui/grid.cpp", "src/ui/image_view.cpp", "src/ui/int_entry.cpp", "src/ui/intern.cpp", "src/ui/label.cpp", "src/ui/layer.cpp", "src/ui/link_label.cpp", "src/ui/listbox.cpp", "src/ui/listitem.cpp", "src/ui/manager.cpp", "src/ui/menu.cpp", "src/ui/message.cpp", "src/ui/message_loop.cpp", "src/ui/move_region.cpp", "src/ui/paint.cpp", "src/ui/paint_event.cpp", "src/ui/panel.cpp", "src/ui/popup_window.cpp", "src/ui/property.cpp", "src/ui/register_message.cpp", "src/ui/resize_event.cpp", "src/ui/scroll_bar.cpp", "src/ui/scroll_helper.cpp", "src/ui/scroll_window.cpp", "src/ui/separator.cpp", "src/ui/shortcut.cpp", "src/ui/size_hint_event.cpp", "src/ui/slider.cpp", "src/ui/splitter.cpp", "src/ui/style.cpp", "src/ui/system.cpp", "src/ui/textbox.cpp", "src/ui/textcmd.cpp", "src/ui/textedit.cpp", "src/ui/theme.cpp", "src/ui/timer.cpp", "src/ui/tooltips.cpp", "src/ui/view.cpp", "src/ui/viewport.cpp", "src/ui/widget.cpp", "src/ui/window.cpp"],
+      "deps": ["obs"],
+      "includeDirs": ["src", "third_party/fmt/include"],
+      "defines": ["HAVE_CONFIG_H"]
+    },
+    "net-lib": {
+      "type": "lib",
+      "src": ["src/net/http_headers.cpp", "src/net/http_request.cpp", "src/net/http_response.cpp"],
+      "includeDirs": ["src"],
+      "defines": ["HAVE_CONFIG_H"]
+    },
+    "version-header": {
+      "type": "custom",
+      "cmd": "sh -c 'v=$(git describe --tags --always --dirty); v=${v#v}; v=${v%-dev}; case \"$v\" in 1?[0-9]*) ;; *) v=\"1.x-$v\" ;; esac; printf \"#define VERSION \\\"%s-dev\\\"\\n\" \"$v\" > {{out}}'",
+      "outputs": [".build/gen/generated_version.h"]
+    },
+    "ver-lib": {
+      "type": "lib",
+      "src": ["src/ver/info.c"],
+      "includeDirs": ["src", ".build/gen"],
+      "after": ["version-header"]
+    },
+    "updater-lib": {
+      "type": "lib",
+      "src": ["src/updater/user_agent.cpp", "src/updater/check_update.cpp"],
+      "deps": ["ver-lib", "net-lib"],
+      "includeDirs": ["src"],
+      "defines": ["HAVE_CONFIG_H"]
+    },
+    "gen": {
+      "type": "app",
+      "src": ["src/gen/check_strings.cpp", "src/gen/gen.cpp", "src/gen/pref_types.cpp", "src/gen/strings_class.cpp", "src/gen/theme_class.cpp", "src/gen/ui_class.cpp"],
+      "deps": ["cfg-lib"],
+      "includeDirs": ["src"]
+    },
+    "gen-widgets": {
+      "type": "custom",
+      "cmd": ".build/bin/gen --input {{in}} --widgetid {{stem}} > {{out}}",
+      "inputs": ["data/widgets/*.xml"],
+      "outputs": [".build/gen/{{stem}}.xml.h"],
+      "after": ["gen"]
+    },
+    "gen-pref-h": {
+      "type": "custom",
+      "cmd": ".build/bin/gen --input data/pref.xml --pref-h > {{out}}",
+      "inputs": ["data/pref.xml", ".build/bin/gen"],
+      "outputs": [".build/gen/pref.xml.h"]
+    },
+    "gen-pref-cpp": {
+      "type": "custom",
+      "cmd": ".build/bin/gen --input data/pref.xml --pref-cpp > {{out}}",
+      "inputs": ["data/pref.xml", ".build/bin/gen"],
+      "outputs": [".build/gen/pref.xml.cpp"]
+    },
+    "gen-theme": {
+      "type": "custom",
+      "cmd": ".build/bin/gen --input data/extensions/aseprite-theme/theme.xml --theme > {{out}}",
+      "inputs": ["data/extensions/aseprite-theme/theme.xml", ".build/bin/gen"],
+      "outputs": [".build/gen/theme.xml.h"]
+    },
+    "gen-strings": {
+      "type": "custom",
+      "cmd": ".build/bin/gen --input data/strings/en.ini --strings > {{out}}",
+      "inputs": ["data/strings/en.ini", ".build/bin/gen"],
+      "outputs": [".build/gen/strings.ini.h"]
+    },
+    "gen-command-ids": {
+      "type": "custom",
+      "cmd": ".build/bin/gen --input data/strings/en.ini --command-ids > {{out}}",
+      "inputs": ["data/strings/en.ini", ".build/bin/gen"],
+      "outputs": [".build/gen/command_ids.ini.h"]
+    },
+    "gen-check-translations": {
+      "type": "custom",
+      "cmd": ".build/bin/gen --widgets-dir data/widgets/ --strings-dir data/strings/ --gui-file data/gui.xml > {{out}}",
+      "inputs": ["data/widgets/*.xml", "data/strings/*.ini", "data/gui.xml", ".build/bin/gen"],
+      "outputs": [".build/gen/check-translations.txt"]
+    },
+    "app-lib": {
+      "type": "lib",
+      "src": ["src/app/active_site_handler.cpp", "src/app/app.cpp", "src/app/app_brushes.cpp", "src/app/app_menus.cpp", "src/app/check_update.cpp", "src/app/cli/app_options.cpp", "src/app/cli/cli_open_file.cpp", "src/app/cli/cli_processor.cpp", "src/app/cli/default_cli_delegate.cpp", "src/app/cli/preview_cli_delegate.cpp", "src/app/closed_docs.cpp", "src/app/cmd.cpp", "src/app/cmd/add_cel.cpp", "src/app/cmd/add_frame.cpp", "src/app/cmd/add_layer.cpp", "src/app/cmd/add_palette.cpp", "src/app/cmd/add_slice.cpp", "src/app/cmd/add_tag.cpp", "src/app/cmd/add_tile.cpp", "src/app/cmd/add_tileset.cpp", "src/app/cmd/assign_color_profile.cpp", "src/app/cmd/background_from_layer.cpp", "src/app/cmd/clear_cel.cpp", "src/app/cmd/clear_image.cpp", "src/app/cmd/clear_mask.cpp", "src/app/cmd/clear_rect.cpp", "src/app/cmd/clear_slices.cpp", "src/app/cmd/configure_background.cpp", "src/app/cmd/convert_color_profile.cpp", "src/app/cmd/copy_cel.cpp", "src/app/cmd/copy_frame.cpp", "src/app/cmd/copy_rect.cpp", "src/app/cmd/copy_region.cpp", "src/app/cmd/crop_cel.cpp", "src/app/cmd/deselect_mask.cpp", "src/app/cmd/flatten_layers.cpp", "src/app/cmd/flip_image.cpp", "src/app/cmd/flip_mask.cpp", "src/app/cmd/flip_masked_cel.cpp", "src/app/cmd/layer_from_background.cpp", "src/app/cmd/move_cel.cpp", "src/app/cmd/move_layer.cpp", "src/app/cmd/patch_cel.cpp", "src/app/cmd/remap_colors.cpp", "src/app/cmd/remap_tilemaps.cpp", "src/app/cmd/remap_tileset.cpp", "src/app/cmd/remove_cel.cpp", "src/app/cmd/remove_frame.cpp", "src/app/cmd/remove_layer.cpp", "src/app/cmd/remove_palette.cpp", "src/app/cmd/remove_slice.cpp", "src/app/cmd/remove_tag.cpp", "src/app/cmd/remove_tile.cpp", "src/app/cmd/remove_tileset.cpp", "src/app/cmd/replace_image.cpp", "src/app/cmd/replace_tileset.cpp", "src/app/cmd/reselect_mask.cpp", "src/app/cmd/set_cel_bounds.cpp", "src/app/cmd/set_cel_data.cpp", "src/app/cmd/set_cel_frame.cpp", "src/app/cmd/set_cel_image.cpp", "src/app/cmd/set_cel_opacity.cpp", "src/app/cmd/set_cel_position.cpp", "src/app/cmd/set_cel_zindex.cpp", "src/app/cmd/set_frame_duration.cpp", "src/app/cmd/set_grid_bounds.cpp", "src/app/cmd/set_last_point.cpp", "src/app/cmd/set_layer_blend_mode.cpp", "src/app/cmd/set_layer_flags.cpp", "src/app/cmd/set_layer_name.cpp", "src/app/cmd/set_layer_opacity.cpp", "src/app/cmd/set_layer_tileset.cpp", "src/app/cmd/set_mask.cpp", "src/app/cmd/set_mask_position.cpp", "src/app/cmd/set_palette.cpp", "src/app/cmd/set_pixel_format.cpp", "src/app/cmd/set_pixel_ratio.cpp", "src/app/cmd/set_slice_key.cpp", "src/app/cmd/set_slice_name.cpp", "src/app/cmd/set_sprite_size.cpp", "src/app/cmd/set_sprite_tile_management_plugin.cpp", "src/app/cmd/set_tag_anidir.cpp", "src/app/cmd/set_tag_color.cpp", "src/app/cmd/set_tag_name.cpp", "src/app/cmd/set_tag_range.cpp", "src/app/cmd/set_tag_repeat.cpp", "src/app/cmd/set_tile_data.cpp", "src/app/cmd/set_tile_data_properties.cpp", "src/app/cmd/set_tile_data_property.cpp", "src/app/cmd/set_tileset_base_index.cpp", "src/app/cmd/set_tileset_match_flags.cpp", "src/app/cmd/set_tileset_name.cpp", "src/app/cmd/set_total_frames.cpp", "src/app/cmd/set_transparent_color.cpp", "src/app/cmd/set_user_data.cpp", "src/app/cmd/set_user_data_properties.cpp", "src/app/cmd/set_user_data_property.cpp", "src/app/cmd/shift_masked_cel.cpp", "src/app/cmd/trim_cel.cpp", "src/app/cmd/unlink_cel.cpp", "src/app/cmd/with_cel.cpp", "src/app/cmd/with_document.cpp", "src/app/cmd/with_image.cpp", "src/app/cmd/with_layer.cpp", "src/app/cmd/with_slice.cpp", "src/app/cmd/with_sprite.cpp", "src/app/cmd/with_tag.cpp", "src/app/cmd/with_tileset.cpp", "src/app/cmd_sequence.cpp", "src/app/cmd_transaction.cpp", "src/app/color.cpp", "src/app/color_picker.cpp", "src/app/color_spaces.cpp", "src/app/color_utils.cpp", "src/app/commands/apply.cpp", "src/app/commands/cmd_about.cpp", "src/app/commands/cmd_add_color.cpp", "src/app/commands/cmd_advanced_mode.cpp", "src/app/commands/cmd_background_from_layer.cpp", "src/app/commands/cmd_cancel.cpp", "src/app/commands/cmd_canvas_size.cpp", "src/app/commands/cmd_cel_opacity.cpp", "src/app/commands/cmd_cel_properties.cpp", "src/app/commands/cmd_change_brush.cpp", "src/app/commands/cmd_change_color.cpp", "src/app/commands/cmd_change_pixel_format.cpp", "src/app/commands/cmd_clear.cpp", "src/app/commands/cmd_clear_cel.cpp", "src/app/commands/cmd_clear_recent_files.cpp", "src/app/commands/cmd_close_file.cpp", "src/app/commands/cmd_color_quantization.cpp", "src/app/commands/cmd_contiguous_fill.cpp", "src/app/commands/cmd_copy.cpp", "src/app/commands/cmd_copy_cel.cpp", "src/app/commands/cmd_copy_merged.cpp", "src/app/commands/cmd_crop.cpp", "src/app/commands/cmd_cut.cpp", "src/app/commands/cmd_deselect_mask.cpp", "src/app/commands/cmd_developer_console.cpp", "src/app/commands/cmd_discard_brush.cpp", "src/app/commands/cmd_duplicate_layer.cpp", "src/app/commands/cmd_duplicate_slice.cpp", "src/app/commands/cmd_duplicate_sprite.cpp", "src/app/commands/cmd_duplicate_view.cpp", "src/app/commands/cmd_enter_license.cpp", "src/app/commands/cmd_exit.cpp", "src/app/commands/cmd_export_sprite_sheet.cpp", "src/app/commands/cmd_eyedropper.cpp", "src/app/commands/cmd_fill_and_stroke.cpp", "src/app/commands/cmd_fit_screen.cpp", "src/app/commands/cmd_flatten_layers.cpp", "src/app/commands/cmd_flip.cpp", "src/app/commands/cmd_frame_properties.cpp", "src/app/commands/cmd_frame_tag_properties.cpp", "src/app/commands/cmd_fullscreen_mode.cpp", "src/app/commands/cmd_fullscreen_preview.cpp", "src/app/commands/cmd_goto_frame.cpp", "src/app/commands/cmd_goto_layer.cpp", "src/app/commands/cmd_goto_tab.cpp", "src/app/commands/cmd_grid.cpp", "src/app/commands/cmd_home.cpp", "src/app/commands/cmd_import_sprite_sheet.cpp", "src/app/commands/cmd_invert_mask.cpp", "src/app/commands/cmd_keyboard_shortcuts.cpp", "src/app/commands/cmd_launch.cpp", "src/app/commands/cmd_layer_from_background.cpp", "src/app/commands/cmd_layer_lock.cpp", "src/app/commands/cmd_layer_opacity.cpp", "src/app/commands/cmd_layer_properties.cpp", "src/app/commands/cmd_layer_visibility.cpp", "src/app/commands/cmd_link_cels.cpp", "src/app/commands/cmd_load_mask.cpp", "src/app/commands/cmd_load_palette.cpp", "src/app/commands/cmd_mask_all.cpp", "src/app/commands/cmd_mask_by_color.cpp", "src/app/commands/cmd_mask_content.cpp", "src/app/commands/cmd_merge_down_layer.cpp", "src/app/commands/cmd_modify_selection.cpp", "src/app/commands/cmd_move_cel.cpp", "src/app/commands/cmd_move_mask.cpp", "src/app/commands/cmd_new_brush.cpp", "src/app/commands/cmd_new_file.cpp", "src/app/commands/cmd_new_frame.cpp", "src/app/commands/cmd_new_frame_tag.cpp", "src/app/commands/cmd_new_layer.cpp", "src/app/commands/cmd_new_sprite_from_selection.cpp", "src/app/commands/cmd_onionskin.cpp", "src/app/commands/cmd_open_browser.cpp", "src/app/commands/cmd_open_file.cpp", "src/app/commands/cmd_open_group.cpp", "src/app/commands/cmd_open_in_folder.cpp", "src/app/commands/cmd_open_script_folder.cpp", "src/app/commands/cmd_open_with_app.cpp", "src/app/commands/cmd_options.cpp", "src/app/commands/cmd_palette_editor.cpp", "src/app/commands/cmd_palette_size.cpp", "src/app/commands/cmd_paste.cpp", "src/app/commands/cmd_paste_text.cpp", "src/app/commands/cmd_pixel_perfect_mode.cpp", "src/app/commands/cmd_play_animation.cpp", "src/app/commands/cmd_refresh.cpp", "src/app/commands/cmd_remove_frame.cpp", "src/app/commands/cmd_remove_frame_tag.cpp", "src/app/commands/cmd_remove_layer.cpp", "src/app/commands/cmd_remove_slice.cpp", "src/app/commands/cmd_reopen_closed_file.cpp", "src/app/commands/cmd_repeat_last_export.cpp", "src/app/commands/cmd_reselect_mask.cpp", "src/app/commands/cmd_reverse_frames.cpp", "src/app/commands/cmd_rotate.cpp", "src/app/commands/cmd_run_command.cpp", "src/app/commands/cmd_run_script.cpp", "src/app/commands/cmd_save_file.cpp", "src/app/commands/cmd_save_mask.cpp", "src/app/commands/cmd_save_palette.cpp", "src/app/commands/cmd_scroll.cpp", "src/app/commands/cmd_scroll_center.cpp", "src/app/commands/cmd_select_palette.cpp", "src/app/commands/cmd_select_tile.cpp", "src/app/commands/cmd_set_color_selector.cpp", "src/app/commands/cmd_set_ink_type.cpp", "src/app/commands/cmd_set_loop_section.cpp", "src/app/commands/cmd_set_palette.cpp", "src/app/commands/cmd_set_palette_entry_size.cpp", "src/app/commands/cmd_set_same_ink.cpp", "src/app/commands/cmd_show.cpp", "src/app/commands/cmd_slice_properties.cpp", "src/app/commands/cmd_sprite_properties.cpp", "src/app/commands/cmd_sprite_size.cpp", "src/app/commands/cmd_swap_checkerboard_colors.cpp", "src/app/commands/cmd_switch_colors.cpp", "src/app/commands/cmd_symmetry_mode.cpp", "src/app/commands/cmd_tiled_mode.cpp", "src/app/commands/cmd_timeline.cpp", "src/app/commands/cmd_toggle_preview.cpp", "src/app/commands/cmd_toggle_tiles_mode.cpp", "src/app/commands/cmd_toggle_timeline_thumbnails.cpp", "src/app/commands/cmd_undo.cpp", "src/app/commands/cmd_undo_history.cpp", "src/app/commands/cmd_unlink_cel.cpp", "src/app/commands/cmd_widget_zoo.cpp", "src/app/commands/cmd_zoom.cpp", "src/app/commands/command.cpp", "src/app/commands/commands.cpp", "src/app/commands/convert_layer.cpp", "src/app/commands/copy_path.cpp", "src/app/commands/debugger.cpp", "src/app/commands/export_tileset.cpp", "src/app/commands/filters/cmd_brightness_contrast.cpp", "src/app/commands/filters/cmd_color_curve.cpp", "src/app/commands/filters/cmd_convolution_matrix.cpp", "src/app/commands/filters/cmd_despeckle.cpp", "src/app/commands/filters/cmd_hue_saturation.cpp", "src/app/commands/filters/cmd_invert_color.cpp", "src/app/commands/filters/cmd_outline.cpp", "src/app/commands/filters/cmd_replace_color.cpp", "src/app/commands/filters/color_curve_editor.cpp", "src/app/commands/filters/convolution_matrix_stock.cpp", "src/app/commands/filters/filter_manager_impl.cpp", "src/app/commands/filters/filter_preview.cpp", "src/app/commands/filters/filter_target_buttons.cpp", "src/app/commands/filters/filter_window.cpp", "src/app/commands/filters/filter_worker.cpp", "src/app/commands/move_colors_command.cpp", "src/app/commands/move_thing.cpp", "src/app/commands/move_tiles_command.cpp", "src/app/commands/new_params.cpp", "src/app/commands/quick_command.cpp", "src/app/commands/screenshot.cpp", "src/app/commands/set_playback_speed.cpp", "src/app/commands/show_menu.cpp", "src/app/commands/solo_layer.cpp", "src/app/commands/tileset_mode.cpp", "src/app/commands/toggle_other_layers_opacity.cpp", "src/app/commands/toggle_play_option.cpp", "src/app/commands/toggle_workspace_layout.cpp", "src/app/console.cpp", "src/app/context.cpp", "src/app/context_flags.cpp", "src/app/crash/backup_observer.cpp", "src/app/crash/data_recovery.cpp", "src/app/crash/read_document.cpp", "src/app/crash/session.cpp", "src/app/crash/write_document.cpp", "src/app/doc.cpp", "src/app/doc_api.cpp", "src/app/doc_api_dnd_helper.cpp", "src/app/doc_diff.cpp", "src/app/doc_exporter.cpp", "src/app/doc_range_ops.cpp", "src/app/doc_undo.cpp", "src/app/docs.cpp", "src/app/extensions.cpp", "src/app/extra_cel.cpp", "src/app/file/ase_format.cpp", "src/app/file/bmp_format.cpp", "src/app/file/css_format.cpp", "src/app/file/file.cpp", "src/app/file/file_data.cpp", "src/app/file/file_format.cpp", "src/app/file/file_formats_manager.cpp", "src/app/file/file_op_config.cpp", "src/app/file/fli_format.cpp", "src/app/file/gif_format.cpp", "src/app/file/ico_format.cpp", "src/app/file/jpeg_format.cpp", "src/app/file/palette_file.cpp", "src/app/file/pcx_format.cpp", "src/app/file/png_format.cpp", "src/app/file/qoi_format.cpp", "src/app/file/split_filename.cpp", "src/app/file/svg_format.cpp", "src/app/file/tga_format.cpp", "src/app/file/webp_format.cpp", "src/app/file_selector.cpp", "src/app/file_system.cpp", "src/app/filename_formatter.cpp", "src/app/flatten.cpp", "src/app/fonts/font_data.cpp", "src/app/fonts/font_info.cpp", "src/app/fonts/font_path.cpp", "src/app/fonts/font_path_unix.cpp", "src/app/fonts/fonts.cpp", "src/app/gui_xml.cpp", "src/app/i18n/strings.cpp", "src/app/i18n/xml_translator.cpp", "src/app/ini_file.cpp", "src/app/job.cpp", "src/app/launcher.cpp", "src/app/load_matrix.cpp", "src/app/log.cpp", "src/app/loop_tag.cpp", "src/app/modules.cpp", "src/app/modules/gfx.cpp", "src/app/modules/gui.cpp", "src/app/modules/palettes.cpp", "src/app/pref/preferences.cpp", "src/app/recent_files.cpp", "src/app/render/shader_renderer.cpp", "src/app/render/simple_renderer.cpp", "src/app/res/http_loader.cpp", "src/app/res/palettes_loader_delegate.cpp", "src/app/res/resources_loader.cpp", "src/app/resource_finder.cpp", "src/app/restore_visible_layers.cpp", "src/app/script/app_clipboard_object.cpp", "src/app/script/app_command_object.cpp", "src/app/script/app_fs_object.cpp", "src/app/script/app_object.cpp", "src/app/script/app_os_object.cpp", "src/app/script/app_theme_object.cpp", "src/app/script/brush_class.cpp", "src/app/script/canvas_widget.cpp", "src/app/script/cel_class.cpp", "src/app/script/cels_class.cpp", "src/app/script/color_class.cpp", "src/app/script/color_space_class.cpp", "src/app/script/dialog_class.cpp", "src/app/script/editor_class.cpp", "src/app/script/engine.cpp", "src/app/script/events_class.cpp", "src/app/script/frame_class.cpp", "src/app/script/frames_class.cpp", "src/app/script/graphics_context.cpp", "src/app/script/grid_class.cpp", "src/app/script/image_class.cpp", "src/app/script/image_iterator_class.cpp", "src/app/script/image_spec_class.cpp", "src/app/script/images_class.cpp", "src/app/script/json_class.cpp", "src/app/script/keys.cpp", "src/app/script/layer_class.cpp", "src/app/script/layers_class.cpp", "src/app/script/luacpp.cpp", "src/app/script/palette_class.cpp", "src/app/script/palettes_class.cpp", "src/app/script/pixel_color_object.cpp", "src/app/script/plugin_class.cpp", "src/app/script/point_class.cpp", "src/app/script/preferences_object.cpp", "src/app/script/properties_class.cpp", "src/app/script/range_class.cpp", "src/app/script/rectangle_class.cpp", "src/app/script/require.cpp", "src/app/script/script_input_chain.cpp", "src/app/script/security.cpp", "src/app/script/selection_class.cpp", "src/app/script/site_class.cpp", "src/app/script/size_class.cpp", "src/app/script/slice_class.cpp", "src/app/script/slices_class.cpp", "src/app/script/sprite_class.cpp", "src/app/script/sprites_class.cpp", "src/app/script/tabs_widget.cpp", "src/app/script/tag_class.cpp", "src/app/script/tags_class.cpp", "src/app/script/tile_class.cpp", "src/app/script/tileset_class.cpp", "src/app/script/tilesets_class.cpp", "src/app/script/timer_class.cpp", "src/app/script/tool_class.cpp", "src/app/script/uuid_class.cpp", "src/app/script/values.cpp", "src/app/script/version_class.cpp", "src/app/script/websocket_class.cpp", "src/app/script/window_class.cpp", "src/app/send_crash.cpp", "src/app/shade.cpp", "src/app/shell.cpp", "src/app/site.cpp", "src/app/snap_to_grid.cpp", "src/app/sprite_job.cpp", "src/app/task.cpp", "src/app/thumbnail_generator.cpp", "src/app/thumbnails.cpp", "src/app/tools/active_tool.cpp", "src/app/tools/ink_type.cpp", "src/app/tools/intertwine.cpp", "src/app/tools/pick_ink.cpp", "src/app/tools/point_shape.cpp", "src/app/tools/stroke.cpp", "src/app/tools/symmetry.cpp", "src/app/tools/tool_box.cpp", "src/app/tools/tool_loop_manager.cpp", "src/app/tools/velocity.cpp", "src/app/transaction.cpp", "src/app/transformation.cpp", "src/app/ui/alpha_entry.cpp", "src/app/ui/alpha_slider.cpp", "src/app/ui/app_menuitem.cpp", "src/app/ui/backup_indicator.cpp", "src/app/ui/best_fit_criteria_selector.cpp", "src/app/ui/browser_view.cpp", "src/app/ui/brush_popup.cpp", "src/app/ui/button_set.cpp", "src/app/ui/color_bar.cpp", "src/app/ui/color_button.cpp", "src/app/ui/color_popup.cpp", "src/app/ui/color_selector.cpp", "src/app/ui/color_shades.cpp", "src/app/ui/color_sliders.cpp", "src/app/ui/color_spectrum.cpp", "src/app/ui/color_tint_shade_tone.cpp", "src/app/ui/color_wheel.cpp", "src/app/ui/configure_timeline_popup.cpp", "src/app/ui/context_bar.cpp", "src/app/ui/data_recovery_view.cpp", "src/app/ui/devconsole_view.cpp", "src/app/ui/dithering_selector.cpp", "src/app/ui/doc_view.cpp", "src/app/ui/dock.cpp", "src/app/ui/drop_down_button.cpp", "src/app/ui/dynamics_popup.cpp", "src/app/ui/editor/brush_preview.cpp", "src/app/ui/editor/delayed_mouse_move.cpp", "src/app/ui/editor/dragging_value_state.cpp", "src/app/ui/editor/drawing_state.cpp", "src/app/ui/editor/editor.cpp", "src/app/ui/editor/editor_observers.cpp", "src/app/ui/editor/editor_render.cpp", "src/app/ui/editor/editor_states_history.cpp", "src/app/ui/editor/editor_view.cpp", "src/app/ui/editor/moving_cel_state.cpp", "src/app/ui/editor/moving_pixels_state.cpp", "src/app/ui/editor/moving_selection_state.cpp", "src/app/ui/editor/moving_slice_state.cpp", "src/app/ui/editor/moving_symmetry_state.cpp", "src/app/ui/editor/navigate_state.cpp", "src/app/ui/editor/pivot_helpers.cpp", "src/app/ui/editor/pixels_movement.cpp", "src/app/ui/editor/play_state.cpp", "src/app/ui/editor/scrolling_state.cpp", "src/app/ui/editor/select_box_state.cpp", "src/app/ui/editor/select_text_box_state.cpp", "src/app/ui/editor/standby_state.cpp", "src/app/ui/editor/state_with_wheel_behavior.cpp", "src/app/ui/editor/tool_loop_impl.cpp", "src/app/ui/editor/transform_handles.cpp", "src/app/ui/editor/writing_text_state.cpp", "src/app/ui/editor/zooming_state.cpp", "src/app/ui/export_file_window.cpp", "src/app/ui/expr_entry.cpp", "src/app/ui/file_list.cpp", "src/app/ui/file_list_view.cpp", "src/app/ui/file_selector.cpp", "src/app/ui/filename_field.cpp", "src/app/ui/font_entry.cpp", "src/app/ui/font_popup.cpp", "src/app/ui/hex_color_entry.cpp", "src/app/ui/home_view.cpp", "src/app/ui/icon_button.cpp", "src/app/ui/incompat_file_window.cpp", "src/app/ui/input_chain.cpp", "src/app/ui/key.cpp", "src/app/ui/keyboard_shortcuts.cpp", "src/app/ui/layer_frame_comboboxes.cpp", "src/app/ui/layout.cpp", "src/app/ui/layout_selector.cpp", "src/app/ui/layouts.cpp", "src/app/ui/main_menu_bar.cpp", "src/app/ui/main_window.cpp", "src/app/ui/mini_help_button.cpp", "src/app/ui/news_listbox.cpp", "src/app/ui/notifications.cpp", "src/app/ui/optional_alert.cpp", "src/app/ui/palette_popup.cpp", "src/app/ui/palette_view.cpp", "src/app/ui/palettes_listbox.cpp", "src/app/ui/popup_window_pin.cpp", "src/app/ui/pref_widget.cpp", "src/app/ui/preview_editor.cpp", "src/app/ui/recent_listbox.cpp", "src/app/ui/resources_listbox.cpp", "src/app/ui/rgbmap_algorithm_selector.cpp", "src/app/ui/sampling_selector.cpp", "src/app/ui/search_entry.cpp", "src/app/ui/select_shortcut.cpp", "src/app/ui/selection_mode_field.cpp", "src/app/ui/skin/skin_part.cpp", "src/app/ui/skin/skin_property.cpp", "src/app/ui/skin/skin_slider_property.cpp", "src/app/ui/skin/skin_theme.cpp", "src/app/ui/slice_window.cpp", "src/app/ui/slider2.cpp", "src/app/ui/status_bar.cpp", "src/app/ui/tabs.cpp", "src/app/ui/tag_window.cpp", "src/app/ui/task_widget.cpp", "src/app/ui/tile_button.cpp", "src/app/ui/tileset_selector.cpp", "src/app/ui/timeline/ani_controls.cpp", "src/app/ui/timeline/doc_providers.cpp", "src/app/ui/timeline/timeline.cpp", "src/app/ui/toolbar.cpp", "src/app/ui/user_data_view.cpp", "src/app/ui/window_with_hand.cpp", "src/app/ui/workspace.cpp", "src/app/ui/workspace_panel.cpp", "src/app/ui/workspace_tabs.cpp", "src/app/ui/zoom_entry.cpp", "src/app/ui_context.cpp", "src/app/util/autocrop.cpp", "src/app/util/buffer_region.cpp", "src/app/util/cel_ops.cpp", "src/app/util/clipboard.cpp", "src/app/util/clipboard_native.cpp", "src/app/util/conversion_to_image.cpp", "src/app/util/conversion_to_surface.cpp", "src/app/util/expand_cel_canvas.cpp", "src/app/util/filetoks.cpp", "src/app/util/layer_boundaries.cpp", "src/app/util/layer_utils.cpp", "src/app/util/msk_file.cpp", "src/app/util/new_image_from_mask.cpp", "src/app/util/open_file_job.cpp", "src/app/util/pal_ops.cpp", "src/app/util/pic_file.cpp", "src/app/util/pixel_ratio.cpp", "src/app/util/readable_time.cpp", "src/app/util/render_text.cpp", "src/app/util/resize_image.cpp", "src/app/util/shader_helpers.cpp", "src/app/util/slice_utils.cpp", "src/app/util/tile_flags_utils.cpp", "src/app/util/tiled_mode.cpp", "src/app/util/tileset_utils.cpp", "src/app/util/wrap_point.cpp", "src/app/widget_loader.cpp", "src/app/xml_document.cpp", "src/app/xml_exception.cpp", "third_party/json11/json11.cpp", "third_party/TinyEXIF/TinyEXIF.cpp", ".build/gen/pref.xml.cpp"],
+      "deps": ["cfg-lib", "doc-lib", "view-lib", "dio-lib", "filters-lib", "fixmath-lib", "flic-lib", "tga-lib", "render-lib", "ui-lib", "ver-lib", "updater-lib", "undo", "net-lib", "obs", "lua-lib"],
+      "includeDirs": ["src", ".build/gen", "third_party/qoi", "third_party/TinyEXIF", "third_party/fmt/include", "third_party/json11", "third_party/lua"],
+      "defines": ["HAVE_CONFIG_H", "ENABLE_SAVE", "ENABLE_DATA_RECOVERY", "ENABLE_NEWS", "ENABLE_SCRIPTING", "ENABLE_UPDATER", "ENABLE_WEBP", "ENABLE_WEBSOCKET"],
+      "after": ["gen-widgets", "gen-pref-h", "gen-theme", "gen-strings", "gen-command-ids"]
+    },
+    "lua-lib": {
+      "type": "lib",
+      "lang": "cxx",
+      "src": ["third_party/lua/lapi.c", "third_party/lua/lcode.c", "third_party/lua/lctype.c", "third_party/lua/ldebug.c", "third_party/lua/ldo.c", "third_party/lua/ldump.c", "third_party/lua/lfunc.c", "third_party/lua/lgc.c", "third_party/lua/llex.c", "third_party/lua/lmem.c", "third_party/lua/lobject.c", "third_party/lua/lopcodes.c", "third_party/lua/lparser.c", "third_party/lua/lstate.c", "third_party/lua/lstring.c", "third_party/lua/ltable.c", "third_party/lua/ltm.c", "third_party/lua/lundump.c", "third_party/lua/lvm.c", "third_party/lua/lzio.c", "third_party/lua/ltests.c", "third_party/lua/lauxlib.c", "third_party/lua/lbaselib.c", "third_party/lua/lcorolib.c", "third_party/lua/ldblib.c", "third_party/lua/linit.c", "third_party/lua/liolib.c", "third_party/lua/lmathlib.c", "third_party/lua/loadlib.c", "third_party/lua/loslib.c", "third_party/lua/lstrlib.c", "third_party/lua/ltablib.c", "third_party/lua/lutf8lib.c"],
+      "includeDirs": ["third_party/lua"],
+      "defines": ["LUA_USE_LINUX=1", "LUA_FLOORN2I=F2Ifloor", "HAVE_SYSTEM"]
+    },
+    "aseprite": {
+      "type": "app",
+      "src": ["src/main/main.cpp"],
+      "deps": ["app-lib"],
+      "defines": ["HAVE_CONFIG_H", "ENABLE_SAVE", "ENABLE_DATA_RECOVERY", "ENABLE_NEWS", "ENABLE_SCRIPTING", "ENABLE_UPDATER", "ENABLE_WEBP", "ENABLE_WEBSOCKET"],
+      "when": [
+        {
+          "os": ["linux"],
+          "systemLibs": ["X11", "Xcursor", "Xrandr", "GL", "z", "xcb", "pthread", "fontconfig", "m"]
+        }
+      ]
+    },
+    "obs": {
+      "type": "lib",
+      "src": ["src/observable/obs/connection.cpp"],
+      "publicIncludeDirs": ["src/observable"]
+    },
+    "undo": {
+      "type": "lib",
+      "src": ["src/undo/undo_history.cpp"]
+    },
+    "flic-lib": {
+      "type": "lib",
+      "src": ["src/flic/decoder.cpp", "src/flic/encoder.cpp", "src/flic/stdio.cpp"]
+    },
+    "tga-lib": {
+      "type": "lib",
+      "src": ["src/tga/decoder.cpp", "src/tga/encoder.cpp", "src/tga/image_iterator.cpp", "src/tga/stdio.cpp"]
+    }
+  }
+}
